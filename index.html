@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BelajarPas — Kuis Gaya Belajar</title>
+  <title>BelajarPas — Kenali Gaya Belajarmu</title>
   <style>
     :root {
       --primary: #4f46e5;
       --primary-hover: #4338ca;
       --bg: #f8fafc;
       --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
+      --text: #0f172a;
+      --muted: #475569;
       --border: #e2e8f0;
       --accent-bg: #eef2ff;
     }
@@ -26,438 +26,278 @@
     body {
       background-color: var(--bg);
       color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
+      line-height: 1.6;
     }
 
-    .container {
+    .wrapper {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    /* Navbar Sederhana */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0 24px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--primary);
+      letter-spacing: -0.5px;
+    }
+
+    .nav-cta {
+      text-decoration: none;
+      background: var(--accent-bg);
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 8px 16px;
+      border-radius: 999px;
+      transition: background 0.2s;
+    }
+
+    .nav-cta:hover {
+      background: #e0e7ff;
+    }
+
+    /* Hero Section */
+    .hero {
       background: var(--card);
-      width: 100%;
-      max-width: 540px;
-      border-radius: 16px;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
-      padding: 28px 24px;
       border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 24px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.04);
+      margin-bottom: 24px;
     }
 
     .badge {
       display: inline-block;
       background: var(--accent-bg);
       color: var(--primary);
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 600;
-      padding: 4px 12px;
+      padding: 5px 14px;
       border-radius: 999px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     h1 {
-      font-size: 1.65rem;
-      line-height: 1.3;
-      margin-bottom: 12px;
-      color: #0f172a;
+      font-size: 1.85rem;
+      line-height: 1.25;
+      margin-bottom: 14px;
+      color: var(--text);
     }
 
-    h2 {
-      font-size: 1.25rem;
-      line-height: 1.4;
-      margin-bottom: 18px;
-      color: #0f172a;
-    }
-
-    p {
+    .hero p {
       color: var(--muted);
-      line-height: 1.6;
-      font-size: 0.96rem;
+      font-size: 1.02rem;
+      max-width: 540px;
+      margin: 0 auto 24px;
     }
 
-    .btn {
+    .btn-primary {
       display: inline-block;
-      width: 100%;
       background: var(--primary);
       color: #ffffff;
-      border: none;
-      padding: 14px 20px;
-      font-size: 1rem;
+      text-decoration: none;
       font-weight: 600;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: background 0.2s ease, transform 0.1s ease;
-      margin-top: 22px;
-      text-align: center;
+      font-size: 1rem;
+      padding: 15px 28px;
+      border-radius: 12px;
+      transition: background 0.2s, transform 0.1s;
+      width: 100%;
+      max-width: 320px;
     }
 
-    .btn:hover {
+    .btn-primary:hover {
       background: var(--primary-hover);
     }
 
-    .btn:active {
+    .btn-primary:active {
       transform: scale(0.99);
     }
 
-    .btn-secondary {
-      background: #f1f5f9;
-      color: var(--text);
-      margin-top: 14px;
-    }
-
-    .btn-secondary:hover {
-      background: #e2e8f0;
-    }
-
-    /* Progress Bar */
-    .progress-header {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 8px;
-      font-weight: 500;
-    }
-
-    .progress-bar {
-      width: 100%;
-      height: 8px;
-      background: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 24px;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: var(--primary);
-      width: 0%;
-      transition: width 0.3s ease;
-    }
-
-    /* Options */
-    .options {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .option-btn {
-      background: #ffffff;
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-      text-align: left;
-      font-size: 0.95rem;
-      color: var(--text);
-      cursor: pointer;
-      transition: all 0.15s ease;
-      line-height: 1.45;
-    }
-
-    .option-btn:hover {
-      border-color: var(--primary);
-      background: var(--accent-bg);
-    }
-
-    /* Form */
-    .form-group {
-      margin-bottom: 16px;
-      margin-top: 16px;
-    }
-
-    label {
+    .sub-note {
       display: block;
-      font-size: 0.9rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: var(--text);
+      font-size: 0.8rem;
+      color: #64748b;
+      margin-top: 10px;
     }
 
-    input {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.95rem;
-      outline: none;
-      transition: border-color 0.2s;
+    /* Section Card */
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 22px;
+      margin-bottom: 20px;
     }
 
-    input:focus {
-      border-color: var(--primary);
-    }
-
-    /* Result Card */
-    .result-box {
-      background: var(--accent-bg);
-      border: 1px solid #c7d2fe;
-      border-radius: 12px;
-      padding: 18px;
-      margin: 16px 0;
-    }
-
-    .result-type {
-      font-size: 1.4rem;
+    .section-label {
+      font-size: 0.78rem;
       font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
       color: var(--primary);
       margin-bottom: 6px;
     }
 
-    .tips-list {
-      margin-top: 14px;
-      padding-left: 20px;
+    h2 {
+      font-size: 1.3rem;
+      margin-bottom: 12px;
       color: var(--text);
-      font-size: 0.94rem;
-      line-height: 1.6;
     }
 
-    .tips-list li {
+    .section-card p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Grid Manfaat & Langkah */
+    .grid-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .item-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .item-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .item-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Bottom CTA */
+    .bottom-cta {
+      background: var(--accent-bg);
+      border: 1px solid #c7d2fe;
+      border-radius: 18px;
+      padding: 30px 22px;
+      text-align: center;
+      margin-top: 24px;
+    }
+
+    .bottom-cta h2 {
       margin-bottom: 8px;
     }
 
-    .hidden {
-      display: none;
+    .bottom-cta p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
     }
 
-    @media (max-width: 480px) {
-      .container {
-        padding: 22px 18px;
-      }
+    footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: #94a3b8;
+      margin-top: 32px;
+    }
+
+    @media (min-width: 640px) {
       h1 {
-        font-size: 1.45rem;
+        font-size: 2.2rem;
+      }
+      .grid-list {
+        grid-template-columns: repeat(3, 1fr);
       }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- 1. HALAMAN PEMBUKA -->
-    <section id="intro-screen">
-      <span class="badge">Untuk Siswa SMA & Mahasiswa</span>
-      <h1>BelajarPas — Kuis Gaya Belajar</h1>
-      <p>Temukan cara belajar paling efektif yang sesuai dengan kepribadianmu hanya dalam 8 pertanyaan singkat.</p>
-      <button class="btn" onclick="startQuiz()">Mulai Kuis</button>
+  <div class="wrapper">
+    <!-- HEADER -->
+    <header>
+      <div class="logo">BelajarPas</div>
+      <!-- Ganti href="kuis.html" dengan link aplikasi kuis GitHub Pages kamu jika beda repo -->
+      <a href="kuis.html" class="nav-cta">Coba Kuis</a>
+    </header>
+
+    <!-- 1. JUDUL & HERO -->
+    <section class="hero">
+      <span class="badge">Khusus Siswa SMA & Mahasiswa</span>
+      <h1>Kenali Gaya Belajarmu Biar Belajar Makin Nyambung dan Nggak Buang Waktu</h1>
+      <p>Cari tahu apakah kamu tipe Visual, Auditori, atau Kinestetik hanya dalam 2 menit, lengkap dengan tips belajar yang langsung bisa kamu praktikkan.</p>
+      <a href="kuis.html" class="btn-primary">Mulai Kuis Gratis</a>
+      <span class="sub-note">Gratis • Cuma 8 pertanyaan singkat • Tanpa login</span>
     </section>
 
-    <!-- 2. HALAMAN KUIS -->
-    <section id="quiz-screen" class="hidden">
-      <div class="progress-header">
-        <span id="question-counter">Pertanyaan 1 dari 8</span>
-        <span id="progress-percent">12%</span>
-      </div>
-      <div class="progress-bar">
-        <div class="progress-fill" id="progress-fill"></div>
-      </div>
-      <h2 id="question-text">Pertanyaan muncul di sini</h2>
-      <div class="options" id="options-container"></div>
+    <!-- 2. MASALAH YANG DISELESAIKAN -->
+    <section class="section-card">
+      <div class="section-label">Masalah yang Sering Terjadi</div>
+      <h2>Sudah Belajar Lama, Tapi Materi Masih Susah Nempel?</h2>
+      <p>Banyak siswa SMA dan mahasiswa sudah menghabiskan waktu berjam-jam merangkum atau menghafal, tapi hasilnya tetap kurang maksimal. Sering kali masalahnya bukan karena kurang rajin, melainkan metode belajar yang dipakai belum cocok dengan cara otakmu menyerap informasi.</p>
     </section>
 
-    <!-- 3. HALAMAN FORM SEBELUM HASIL -->
-    <section id="lead-screen" class="hidden">
-      <span class="badge">Satu Langkah Lagi!</span>
-      <h2>Hasil kuismu sudah siap</h2>
-      <p>Masukkan nama dan emailmu di bawah ini untuk melihat analisis gaya belajar dan tips praktisnya.</p>
-      <form id="lead-form" onsubmit="showResult(event)">
-        <div class="form-group">
-          <label for="user-name">Nama Panggilan</label>
-          <input type="text" id="user-name" placeholder="Contoh: Raka" required />
+    <!-- 3. MANFAAT -->
+    <section class="section-card">
+      <div class="section-label">Manfaat BelajarPas</div>
+      <h2>Apa yang Kamu Dapatkan Setelah Mengisi Kuis?</h2>
+      <div class="grid-list">
+        <div class="item-box">
+          <div class="item-title">1. Tahu Tipe Dominan</div>
+          <div class="item-desc">Mengetahui kecenderungan belajarmu antara Visual, Auditori, atau Kinestetik secara jelas.</div>
         </div>
-        <div class="form-group">
-          <label for="user-email">Alamat Email</label>
-          <input type="email" id="user-email" placeholder="Contoh: raka@email.com" required />
+        <div class="item-box">
+          <div class="item-title">2. Tips Belajar Praktis</div>
+          <div class="item-desc">Rekomendasi cara mencatat, mengulang materi, dan persiapan ujian yang sesuai tipemu.</div>
         </div>
-        <button type="submit" class="btn">Lihat Hasil Saya</button>
-      </form>
+        <div class="item-box">
+          <div class="item-title">3. Lebih Hemat Waktu</div>
+          <div class="item-desc">Fokus ke metode belajar yang paling efektif buat dirimu sendiri tanpa coba-coba terus.</div>
+        </div>
+      </div>
     </section>
 
-    <!-- 4. HALAMAN HASIL -->
-    <section id="result-screen" class="hidden">
-      <span class="badge">Hasil Analisis BelajarPas</span>
-      <h2 id="result-greeting">Halo!</h2>
-      <div class="result-box">
-        <div style="font-size: 0.85rem; color: var(--muted); margin-bottom: 4px;">Gaya belajar dominanmu adalah:</div>
-        <div class="result-type" id="result-title">Visual</div>
-        <p id="result-desc" style="color: var(--text);"></p>
+    <!-- 4. CARA KERJA -->
+    <section class="section-card">
+      <div class="section-label">Cara Kerja</div>
+      <h2>Cuma 3 Langkah Simpel</h2>
+      <div class="grid-list">
+        <div class="item-box">
+          <div class="item-title">Langkah 1</div>
+          <div class="item-desc">Jawab 8 pertanyaan singkat seputar kebiasaan belajarmu sehari-hari.</div>
+        </div>
+        <div class="item-box">
+          <div class="item-title">Langkah 2</div>
+          <div class="item-desc">Masukkan nama panggilan dan alamat emailmu untuk membuka analisis.</div>
+        </div>
+        <div class="item-box">
+          <div class="item-title">Langkah 3</div>
+          <div class="item-desc">Lihat hasil gaya belajarmu beserta 3 tips praktis yang langsung bisa diterapkan.</div>
+        </div>
       </div>
-      <h3 style="font-size: 1rem; margin-top: 18px;">3 Tips Belajar Praktis Buat Kamu:</h3>
-      <ul class="tips-list" id="result-tips"></ul>
-      <button class="btn btn-secondary" onclick="resetQuiz()">Ulangi Kuis</button>
     </section>
+
+    <!-- 5. TOMBOL AJAKAN AKHIR -->
+    <section class="bottom-cta">
+      <h2>Siap Menemukan Cara Belajar Terbaikmu?</h2>
+      <p>Mulai sekarang dan lihat hasil gaya belajarmu dalam hitungan menit.</p>
+      <a href="kuis.html" class="btn-primary">Mulai Kuis Gratis</a>
+    </section>
+
+    <footer>
+      BelajarPas — Kuis Gaya Belajar untuk Siswa SMA & Mahasiswa
+    </footer>
   </div>
-
-  <script>
-    const questions = [
-      {
-        q: "Saat mempelajari materi baru yang cukup rumit, cara apa yang paling membantumu cepat paham?",
-        options: [
-          { text: "Melihat diagram, grafik, ilustrasi, atau catatan berwarna.", type: "V" },
-          { text: "Mendengarkan penjelasan guru/dosen atau diskusi dengan teman.", type: "A" },
-          { text: "Langsung mencoba praktik, membuat simulasi, atau latihan soal.", type: "K" }
-        ]
-      },
-      {
-        q: "Ketika mencatat materi pelajaran atau kuliah, seperti apa gaya catatanmu?",
-        options: [
-          { text: "Rapi, memakai stabilo warna-warni, simbol, atau mind map.", type: "V" },
-          { text: "Singkat saja karena lebih fokus menyimak penjelasan lisan.", type: "A" },
-          { text: "Banyak coretan alur langkah atau contoh kasus yang dipraktikkan.", type: "K" }
-        ]
-      },
-      {
-        q: "Saat mengingat suatu informasi penting untuk ujian, apa yang muncul di pikiranmu?",
-        options: [
-          { text: "Bayangan posisi tulisan, gambar, atau warna di halaman buku.", type: "V" },
-          { text: "Suara penjelasan pengajar atau nada saat kamu membacanya keras-keras.", type: "A" },
-          { text: "Ingatan tentang aktivitas atau gerakan saat kamu mempraktikkannya.", type: "K" }
-        ]
-      },
-      {
-        q: "Gangguan apa yang paling bikin konsentrasimu buyar saat sedang belajar?",
-        options: [
-          { text: "Meja belajar yang berantakan atau tampilan materi yang terlalu penuh teks.", type: "V" },
-          { text: "Suara bising, obrolan orang di sekitar, atau suara notifikasi.", type: "A" },
-          { text: "Harus duduk diam terlalu lama tanpa aktivitas fisik atau jeda gerak.", type: "K" }
-        ]
-      },
-      {
-        q: "Kalau diminta merakit sesuatu atau memakai aplikasi baru, apa yang kamu lakukan pertama kali?",
-        options: [
-          { text: "Melihat gambar petunjuk atau menonton video tutorialnya.", type: "V" },
-          { text: "Bertanya ke teman atau mendengarkan penjelasan cara pakainya.", type: "A" },
-          { text: "Langsung pencet-pencet dan coba sendiri sambil mencari tahu fungsinya.", type: "K" }
-        ]
-      },
-      {
-        q: "Saat belajar kelompok dengan teman, peran apa yang paling kamu sukai?",
-        options: [
-          { text: "Membuat ringkasan visual, slide presentasi, atau bagan materi.", type: "V" },
-          { text: "Menjelaskan materi secara lisan dan berdiskusi tanya jawab.", type: "A" },
-          { text: "Mengerjakan studi kasus, eksperimen, atau bagian praktiknya.", type: "K" }
-        ]
-      },
-      {
-        q: "Media belajar tambahan apa yang paling sering kamu cari di luar kelas?",
-        options: [
-          { text: "Infografis, rangkuman visual, atau video animasi pembelajaran.", type: "V" },
-          { text: "Podcast edukasi, rekaman suara, atau video penjelasan tanpa banyak teks.", type: "A" },
-          { text: "Kuis interaktif, latihan soal langsung, atau proyek mini.", type: "K" }
-        ]
-      },
-      {
-        q: "Kebiasaan kecil apa yang sering kamu lakukan saat sedang berpikir keras?",
-        options: [
-          { text: "Mencoret-coret kertas dengan gambar atau skema kecil.", type: "V" },
-          { text: "Bergumam pelan atau membaca soal dengan suara lirih.", type: "A" },
-          { text: "Mengetuk-ngetuk jari, menggoyangkan kaki, atau berjalan mondar-mandir.", type: "K" }
-        ]
-      }
-    ];
-
-    const resultsData = {
-      V: {
-        title: "Visual (Belajar Lewat Penglihatan)",
-        desc: "Kamu paling cepat menangkap dan mengingat informasi ketika disajikan dalam bentuk gambar, tata letak yang rapi, warna, dan struktur visual yang jelas.",
-        tips: [
-          "Gunakan stabilo atau pulpen warna berbeda untuk membedakan konsep utama dan detail penting.",
-          "Ubah catatan panjang menjadi mind map, tabel perbandingan, atau bagan alur.",
-          "Manfaatkan video animasi atau infografis saat menemui topik yang sulit dibayangkan."
-        ]
-      },
-      A: {
-        title: "Auditori (Belajar Lewat Pendengaran)",
-        desc: "Kamu lebih mudah memahami pelajaran lewat suara, penjelasan lisan, ritme bicara, dan diskusi aktif dibandingkan sekadar membaca teks panjang.",
-        tips: [
-          "Baca ringkasan materi dengan suara pelan atau rekam suaramu sendiri untuk didengarkan ulang.",
-          "Ajak teman berdiskusi atau coba jelaskan ulang materi yang baru dipelajari dengan bahasamu sendiri.",
-          "Gunakan podcast edukasi atau video penjelasan dosen sebagai teman belajar."
-        ]
-      },
-      K: {
-        title: "Kinestetik (Belajar Lewat Praktik & Gerak)",
-        desc: "Kamu paling efektif belajar saat terlibat langsung, mencoba mempraktikkan teori, dan menghubungkan materi dengan pengalaman nyata.",
-        tips: [
-          "Perbanyak latihan soal, studi kasus, atau proyek mini langsung daripada hanya membaca teori.",
-          "Gunakan teknik Pomodoro (belajar fokus 25 menit, lalu istirahat 5 menit untuk bergerak).",
-          "Tulis ulang poin penting dengan tangan atau gunakan alat peraga sederhana saat menghafal."
-        ]
-      }
-    };
-
-    let currentQuestion = 0;
-    let scores = { V: 0, A: 0, K: 0 };
-
-    function startQuiz() {
-      document.getElementById("intro-screen").classList.add("hidden");
-      document.getElementById("quiz-screen").classList.remove("hidden");
-      renderQuestion();
-    }
-
-    function renderQuestion() {
-      const qData = questions[currentQuestion];
-      const total = questions.length;
-      const percent = Math.round(((currentQuestion + 1) / total) * 100);
-
-      document.getElementById("question-counter").textContent = `Pertanyaan ${currentQuestion + 1} dari ${total}`;
-      document.getElementById("progress-percent").textContent = `${percent}%`;
-      document.getElementById("progress-fill").style.width = `${percent}%`;
-      document.getElementById("question-text").textContent = qData.q;
-
-      const optionsContainer = document.getElementById("options-container");
-      optionsContainer.innerHTML = "";
-
-      qData.options.forEach((opt) => {
-        const btn = document.createElement("button");
-        btn.className = "option-btn";
-        btn.textContent = opt.text;
-        btn.onclick = () => selectOption(opt.type);
-        optionsContainer.appendChild(btn);
-      });
-    }
-
-    function selectOption(type) {
-      scores[type]++;
-      currentQuestion++;
-
-      if (currentQuestion < questions.length) {
-        renderQuestion();
-      } else {
-        document.getElementById("quiz-screen").classList.add("hidden");
-        document.getElementById("lead-screen").classList.remove("hidden");
-      }
-    }
-
-    function showResult(e) {
-      e.preventDefault();
-      const name = document.getElementById("user-name").value.trim();
-
-      let dominant = "V";
-      if (scores.A > scores[dominant]) dominant = "A";
-      if (scores.K > scores[dominant]) dominant = "K";
-
-      const result = resultsData[dominant];
-      document.getElementById("result-greeting").textContent = `Halo, ${name}!`;
-      document.getElementById("result-title").textContent = result.title;
-      document.getElementById("result-desc").textContent = result.desc;
-
-      const tipsEl = document.getElementById("result-tips");
-      tipsEl.innerHTML = "";
-      result.tips.forEach((tip) => {
-        const li = document.createElement("li");
-        li.textContent = tip;
-        tipsEl.appendChild(li);
-      });
-
-      document.getElementById("lead-screen").classList.add("hidden");
-      document.getElementById("result-screen").classList.remove("hidden");
-    }
-
-    function resetQuiz() {
-      currentQuestion = 0;
-      scores = { V: 0, A: 0, K: 0 };
-      document.getElementById("lead-form").reset();
-      document.getElementById("result-screen").classList.add("hidden");
-      document.getElementById("intro-screen").classList.remove("hidden");
-    }
-  </script>
 </body>
 </html>
